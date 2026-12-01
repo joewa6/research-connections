@@ -59,7 +59,7 @@ async function app(t, intercept = () => null, waitForGraph = true) {
 
 test('directory selection focuses the same person in the network and shows actual shared-project collaborators', async t => {
   const {$,document,loaded} = await app(t);
-  $('#results button[data-person="401"]').click();
+  $('#results button[data-person="401"]').closest('.result-row').querySelector('.result-excerpt').click();
   await loaded(401);
   assert.equal($('#network-person').value,'401');
   assert.match($('#network-title').textContent,/Ada Amato/);

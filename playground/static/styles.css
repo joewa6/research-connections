@@ -121,7 +121,8 @@ h1 { font-size: 27px; font-weight: 600; letter-spacing: -.5px; line-height: 1.2;
 #results-panel[aria-busy=true] { min-height: 150px; }
 .result-row { --area-color: var(--accent); display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; padding: 19px 2px; border-bottom: 1px solid var(--line); }
 .result-row:last-child { border-bottom: 0; }
-.result-row:hover { background: #f8fafc; }
+.result-row { cursor: pointer; }
+.result-row:hover, .result-row:focus-within { background: #f8fafc; }
 .record-avatar { width: 31px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, var(--area-color) 35%, transparent); background: color-mix(in srgb, var(--area-color) 7%, transparent); color: var(--area-color); font: 10px var(--ui); border-radius: 5px; margin-top: 3px; }
 .result-main { min-width: 0; }
 .result-heading { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }

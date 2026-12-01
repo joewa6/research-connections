@@ -207,6 +207,14 @@ async function openProfile(kind, id, addToHistory = true) {
 
 function bindEvents() {
   document.addEventListener('research-person-open', event => openProfile('researchers', event.detail.researcherId));
+  $('#results').addEventListener('click', event => {
+    if (event.target.closest('button, a, input, select, textarea')) return;
+    const card = event.target.closest('.result-row');
+    const name = card?.querySelector('.record-name');
+    if (!name) return;
+    name.focus({preventScroll:true});
+    name.click();
+  });
   $('#search-form').addEventListener('submit', event => { event.preventDefault(); state.offset = 0; search(); });
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
