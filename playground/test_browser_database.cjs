@@ -57,5 +57,10 @@ test('static package works from a repository subdirectory', () => {
   }
   assert.deepEqual(fs.readFileSync(path.join(output, 'data/research.sqlite')),
     fs.readFileSync(path.join(__dirname, '../data/sustech_synthetic.sqlite')));
+  const version = html.match(/hosted-api\.js\?v=([a-f0-9]{12})/)[1];
+  assert.ok(fs.readFileSync(path.join(output, 'hosted-api.js'), 'utf8').includes(`database-worker.js?v=${version}`));
+  const worker = fs.readFileSync(path.join(output, 'database-worker.js'), 'utf8');
+  assert.ok(worker.includes(`data/research.sqlite?v=${version}`));
+  assert.ok(worker.includes(`database.js?v=${version}`));
   assert.ok(fs.statSync(path.join(output, 'vendor/sql-wasm.wasm')).size > 100000);
 });

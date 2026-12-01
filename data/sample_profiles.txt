@@ -3,37 +3,44 @@ SYNTHETIC SUSTECH RESEARCHER PROFILES
 All people, projects and statements are fictional. Numerical outcomes are future targets.
 
 ================================================================================
-SYN-R0001 | Esra DeSantis | PhD
+SYN-R0002 | Lara Lee | PhD
 Primary area: Sustainable Energy
 
-A doctoral researcher working on carbon dioxide capture and green hydrogen. Their current work examines sorbent regeneration in biogas upgrading, with an emphasis on reproducible comparisons and practical resource use.
+A doctoral researcher working on green photonics and waste-heat recovery. Their current work examines fabrication variability in daylight routing, with an emphasis on reproducible comparisons and practical resource use.
 
 CAN OFFER
-- Electrochemistry (proficiency 3/5)
-- Field experimentation (proficiency 4/5)
-- Process modelling (proficiency 3/5)
-- Statistical experimental design (proficiency 4/5)
-- Surface characterization (proficiency 4/5)
+- Field experimentation (proficiency 5/5)
+- Statistical experimental design (proficiency 3/5)
+- Techno-economic analysis (proficiency 3/5)
+- Thermal modelling (proficiency 4/5)
+- Thin-film fabrication (proficiency 4/5)
 
 PROJECTS
-- SYN-P0036: Carbon dioxide capture: amine-functionalized fibres for biogas upgrading (sorbent regeneration)
-  Area: Sustainable Energy | Stage: Lab study
-  Summary: This fictional study will investigate amine-functionalized fibres to capture carbon dioxide with regenerable sorbents for biogas upgrading. It will compare a candidate design with a predefined internal control while varying conditions associated with sorbent regeneration. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Build a reproducible analysis of performance and failure modes for biogas upgrading.
-- SYN-P0337: Green hydrogen: nickel-iron catalysts for coastal microgrids (electrode ageing)
+- SYN-P0038: Green photonics: cellulose optical films for daylight routing (fabrication variability)
   Area: Sustainable Energy | Stage: Prototype
-  Summary: This fictional study will investigate nickel-iron catalysts to produce hydrogen using renewable electricity for coastal microgrids. It will compare a candidate design with a predefined internal control while varying conditions associated with electrode ageing. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Run controlled experiments on electrode ageing and curate the measurement records.
+  Summary: This fictional study will investigate cellulose optical films to make optical components with lower material and energy demand for daylight routing. It will compare a candidate design with a predefined internal control while varying conditions associated with fabrication variability. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Run controlled experiments on fabrication variability and curate the measurement records.
+- SYN-P0056: Waste-heat recovery: modular heat exchangers for battery cooling loops (mechanical fatigue)
+  Area: Sustainable Energy | Stage: Lab study
+  Summary: This fictional study will investigate modular heat exchangers to recover useful energy from low-temperature waste heat for battery cooling loops. It will compare a candidate design with a predefined internal control while varying conditions associated with mechanical fatigue. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Build a reproducible analysis of performance and failure modes for battery cooling loops.
+- SYN-P0112: Waste-heat recovery: flexible thermoelectric films for building ventilation systems (thermal contact losses)
+  Area: Sustainable Energy | Stage: Pilot
+  Summary: This fictional study will investigate flexible thermoelectric films to recover useful energy from low-temperature waste heat for building ventilation systems. It will compare a candidate design with a predefined internal control while varying conditions associated with thermal contact losses. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Prepare and test candidate designs using flexible thermoelectric films.
+- SYN-P0360: Waste-heat recovery: abundant-element thermoelectric composites for small processing plants (thermal contact losses)
+  Area: Sustainable Energy | Stage: Lab study
+  Summary: This fictional study will investigate abundant-element thermoelectric composites to recover useful energy from low-temperature waste heat for small processing plants. It will compare a candidate design with a predefined internal control while varying conditions associated with thermal contact losses. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Prepare and test candidate designs using abundant-element thermoelectric composites.
 
 LACKING OR COULD BENEFIT FROM
-- [Medium; Expertise; SYN-P0036] I could benefit from specialist input in gas analysis before deciding which design to develop for biogas upgrading.
-- [Medium; Expertise; SYN-P0337] I lack hands-on depth in life-cycle assessment and would benefit from a collaborator to help interpret electrode ageing.
-- [Medium; Training; SYN-P0337] I would benefit from focused training in uncertainty estimation and reproducible reporting for the nickel-iron catalysts study.
+- [Medium; Expertise; SYN-P0112] I could benefit from specialist input in materials synthesis before deciding which design to develop for building ventilation systems.
+- [Medium; Equipment; SYN-P0038] I need reliable booking time on an optical spectrometer and controlled-humidity test chamber so that I can finish repeat measurements.
 
 DESIRED OUTCOMES
-- [Research; 12 months; SYN-P0337] I want to demonstrate an 18% reduction in electricity use per kilogram of hydrogen relative to the study's predefined internal control.
-- [Development; 24 months; SYN-P0337] I want to gain independence in experimental design and produce a reusable analysis notebook for this study.
-- [Impact; 18 months; SYN-P0337] I want to document the resource-use trade-offs and practical limitations of nickel-iron catalysts for coastal microgrids.
+- [Research; 12 months; SYN-P0038] I want to demonstrate a 15% reduction in optical loss under a fixed ageing protocol relative to the study's predefined internal control.
+- [Development; 12 months; SYN-P0038] I want to present the results at a research meeting and prepare a manuscript with a transparent methods section.
+- [Impact; 24 months; SYN-P0038] I want to document the resource-use trade-offs and practical limitations of cellulose optical films for daylight routing.
 
 ================================================================================
 SYN-R0003 | Dario Garcia | PI
@@ -202,36 +209,6 @@ DESIRED OUTCOMES
 - [Development; 18 months; SYN-P0653] I want to lead a cross-area experiment and share a reusable analysis workflow with the team.
 
 ================================================================================
-SYN-R0501 | Finn Kato | Post-doc
-Primary area: Green Robotics
-
-A postdoctoral researcher working on adaptive crop grippers. Their current work examines variable object shape in mushroom picking, with an emphasis on reproducible comparisons and practical resource use.
-
-CAN OFFER
-- Data science (proficiency 4/5)
-- Field experimentation (proficiency 3/5)
-- Scale-up engineering (proficiency 5/5)
-- Soft robotics (proficiency 4/5)
-- Statistical experimental design (proficiency 4/5)
-- Techno-economic analysis (proficiency 5/5)
-
-PROJECTS
-- SYN-P0844: Adaptive crop grippers: reversible adhesive pads for mushroom picking (variable object shape)
-  Area: Green Robotics | Stage: Lab study
-  Summary: This fictional study will investigate reversible adhesive pads to handle fragile produce without excessive material or energy use for mushroom picking. It will compare a candidate design with a predefined internal control while varying conditions associated with variable object shape. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Coordinate repeat experiments and quantify uncertainty in the performance measurements.
-
-LACKING OR COULD BENEFIT FROM
-- [Medium; Expertise; SYN-P0844] I could benefit from specialist input in control systems before deciding which design to develop for mushroom picking.
-- [Medium; Funding; SYN-P0844] I need a modest consumables and validation budget to compare alternatives for variable object shape.
-- [High; Equipment; SYN-P0844] I need reliable booking time on a force-controlled grasping rig and produce inspection system so that I can finish repeat measurements.
-
-DESIRED OUTCOMES
-- [Research; 18 months; SYN-P0844] I want to demonstrate a 30% reduction in damage rate under a fixed grasping protocol relative to the study's predefined internal control.
-- [Development; 18 months; SYN-P0844] I want to lead a cross-area experiment and share a reusable analysis workflow with the team.
-- [Impact; 18 months; SYN-P0844] I want to document the resource-use trade-offs and practical limitations of reversible adhesive pads for mushroom picking.
-
-================================================================================
 SYN-R0502 | Remy Almeida | PhD
 Primary area: Green Robotics
 
@@ -262,66 +239,101 @@ DESIRED OUTCOMES
 - [Impact; 24 months; SYN-P1124] I want to document the resource-use trade-offs and practical limitations of tendon-driven fibre fingers for mushroom picking.
 
 ================================================================================
-SYN-R0511 | Nina Marino | PI
+SYN-R0509 | Lena Serra | Post-doc
 Primary area: Green Robotics
 
-A principal investigator working on aquatic monitoring robots. Their current work examines biofouling in freshwater reservoirs, with an emphasis on reproducible comparisons and practical resource use.
-
-CAN OFFER
-- Control systems (proficiency 4/5)
-- Field experimentation (proficiency 3/5)
-- Marine robotics (proficiency 4/5)
-- Robot navigation (proficiency 4/5)
-- Scale-up engineering (proficiency 4/5)
-- Techno-economic analysis (proficiency 4/5)
-
-PROJECTS
-- SYN-P0883: Aquatic monitoring robots: modular bio-based hulls for freshwater reservoirs (biofouling)
-  Area: Green Robotics | Stage: Pilot
-  Summary: This fictional study will investigate modular bio-based hulls to collect environmental observations with low-disturbance mobile platforms for freshwater reservoirs. It will compare a candidate design with a predefined internal control while varying conditions associated with biofouling. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Define the scientific questions and connect the work to complementary projects.
-- SYN-P0931: Aquatic monitoring robots: soft-fin propulsion for coastal lagoons (currents)
-  Area: Green Robotics | Stage: Concept
-  Summary: This fictional study will investigate soft-fin propulsion to collect environmental observations with low-disturbance mobile platforms for coastal lagoons. It will compare a candidate design with a predefined internal control while varying conditions associated with currents. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Define the scientific questions and connect the work to complementary projects.
-
-LACKING OR COULD BENEFIT FROM
-- [High; Expertise; SYN-P0883] I lack hands-on depth in life-cycle assessment and would benefit from a collaborator to help interpret biofouling.
-- [Medium; Expertise; SYN-P0931] I need complementary expertise in statistical experimental design to make the comparison protocol more convincing for coastal lagoons.
-- [Medium; Data; SYN-P0883] I am missing representative operating data from freshwater reservoirs; annotated measurements would help me test generalizability.
-- [Medium; Partner; SYN-P0883] I would benefit from an application partner working with freshwater reservoirs who can explain deployment constraints.
-
-DESIRED OUTCOMES
-- [Research; 9 months; SYN-P0883] I want to demonstrate a 30% reduction in energy use per kilometre of monitoring route relative to the study's predefined internal control.
-- [Development; 18 months; SYN-P0883] I want to assemble a complementary team and write a follow-on research proposal grounded in the validation results.
-
-================================================================================
-SYN-R0751 | Jonas Sato | Post-doc
-Primary area: Water for Life
-
-A postdoctoral researcher working on trace-organic treatment. Their current work examines transformation products in municipal reuse water, with an emphasis on reproducible comparisons and practical resource use.
+A postdoctoral researcher working on soil-restoration robots. Their current work examines terrain instability in urban restoration sites, with an emphasis on reproducible comparisons and practical resource use.
 
 CAN OFFER
 - Data science (proficiency 5/5)
-- Field experimentation (proficiency 4/5)
-- Statistical experimental design (proficiency 5/5)
-- Water chemistry (proficiency 4/5)
+- Field experimentation (proficiency 3/5)
+- Life-cycle assessment (proficiency 5/5)
+- Robot navigation (proficiency 5/5)
+- Scale-up engineering (proficiency 5/5)
+- Techno-economic analysis (proficiency 4/5)
 
 PROJECTS
-- SYN-P1258: Trace-organic treatment: visible-light photocatalysis for municipal reuse water (transformation products)
-  Area: Water for Life | Stage: Prototype
-  Summary: This fictional study will investigate visible-light photocatalysis to remove trace organic contaminants from reusable water for municipal reuse water. It will compare a candidate design with a predefined internal control while varying conditions associated with transformation products. The work will record performance, resource use and failure modes before deciding whether further development is justified.
-  Personal contribution: Develop the visible-light photocatalysis workflow and troubleshoot transformation products.
+- SYN-P0786: Soil-restoration robots: adaptive soil-contact mechanisms for urban restoration sites (terrain instability)
+  Area: Green Robotics | Stage: Lab study
+  Summary: This fictional study will investigate adaptive soil-contact mechanisms to support repeatable soil assessment and targeted restoration work for urban restoration sites. It will compare a candidate design with a predefined internal control while varying conditions associated with terrain instability. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Coordinate repeat experiments and quantify uncertainty in the performance measurements.
+- SYN-P0970: Soil-restoration robots: bio-based sampling tools for erosion-prone terraces (sampling disturbance)
+  Area: Green Robotics | Stage: Concept
+  Summary: This fictional study will investigate bio-based sampling tools to support repeatable soil assessment and targeted restoration work for erosion-prone terraces. It will compare a candidate design with a predefined internal control while varying conditions associated with sampling disturbance. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Develop the bio-based sampling tools workflow and troubleshoot sampling disturbance.
 
 LACKING OR COULD BENEFIT FROM
-- [High; Expertise; SYN-P1258] I need complementary expertise in life-cycle assessment to make the comparison protocol more convincing for municipal reuse water.
-- [Medium; Partner; SYN-P1258] I would benefit from an application partner working with municipal reuse water who can explain deployment constraints.
-- [Low; Equipment; SYN-P1258] I need reliable booking time on a trace-organic analysis system and controlled treatment reactor so that I can finish repeat measurements.
+- [High; Expertise; SYN-P0970] I need complementary expertise in soil science to make the comparison protocol more convincing for erosion-prone terraces.
+- [Medium; Training; SYN-P0970] I would benefit from focused training in uncertainty estimation and reproducible reporting for the bio-based sampling tools study.
 
 DESIRED OUTCOMES
-- [Research; 12 months; SYN-P1258] I want to demonstrate a 10% reduction in target-organic concentration under a fixed treatment protocol relative to the study's predefined internal control.
-- [Development; 18 months; SYN-P1258] I want to publish a reproducible methods study and develop an independent research direction from the results.
-- [Impact; 24 months; SYN-P1258] I want to document the resource-use trade-offs and practical limitations of visible-light photocatalysis for municipal reuse water.
+- [Research; 24 months; SYN-P0970] I want to demonstrate a 30% reduction in disturbed soil volume per completed sampling task relative to the study's predefined internal control.
+- [Development; 24 months; SYN-P0970] I want to lead a cross-area experiment and share a reusable analysis workflow with the team.
+
+================================================================================
+SYN-R0558 | Nia Rossi | PI
+Primary area: Green Robotics
+
+A principal investigator working on bio-based soft actuators. Their current work examines humidity-dependent stiffness in wet-soil sampling, with an emphasis on reproducible comparisons and practical resource use.
+
+CAN OFFER
+- Control systems (proficiency 4/5)
+- Polymer processing (proficiency 5/5)
+- Statistical experimental design (proficiency 4/5)
+- Techno-economic analysis (proficiency 5/5)
+
+PROJECTS
+- SYN-P0799: Bio-based soft actuators: plant-fibre pneumatic structures for wet-soil sampling (humidity-dependent stiffness)
+  Area: Green Robotics | Stage: Lab study
+  Summary: This fictional study will investigate plant-fibre pneumatic structures to build compliant actuators with a lower persistent-material burden for wet-soil sampling. It will compare a candidate design with a predefined internal control while varying conditions associated with humidity-dependent stiffness. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Guide the comparison protocol and assess the route to use in wet-soil sampling.
+- SYN-P1015: Bio-based soft actuators: cellulose-reinforced elastomers for low-load inspection tasks (slow response)
+  Area: Green Robotics | Stage: Lab study
+  Summary: This fictional study will investigate cellulose-reinforced elastomers to build compliant actuators with a lower persistent-material burden for low-load inspection tasks. It will compare a candidate design with a predefined internal control while varying conditions associated with slow response. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Guide the comparison protocol and assess the route to use in low-load inspection tasks.
+
+LACKING OR COULD BENEFIT FROM
+- [Medium; Expertise; SYN-P0799] I need complementary expertise in soft robotics to make the comparison protocol more convincing for wet-soil sampling.
+- [Medium; Expertise; SYN-P1015] I lack hands-on depth in scale-up engineering and would benefit from a collaborator to help interpret slow response.
+- [Medium; Partner; SYN-P0799] I would benefit from an application partner working with wet-soil sampling who can explain deployment constraints.
+
+DESIRED OUTCOMES
+- [Research; 18 months; SYN-P0799] I want to demonstrate a 30% reduction in actuation energy per completed standard movement relative to the study's predefined internal control.
+- [Development; 18 months; SYN-P0799] I want to establish a reusable comparison protocol that junior researchers can apply across related projects.
+- [Impact; 18 months; SYN-P0799] I want to document the resource-use trade-offs and practical limitations of plant-fibre pneumatic structures for wet-soil sampling.
+
+================================================================================
+SYN-R0752 | Federica Okafor | Post-doc
+Primary area: Water for Life
+
+A postdoctoral researcher working on nanoplastic separation. Their current work examines incomplete particle recovery in drinking-water source samples, with an emphasis on reproducible comparisons and practical resource use.
+
+CAN OFFER
+- Analytical chemistry (proficiency 5/5)
+- Colloid science (proficiency 4/5)
+- Data science (proficiency 3/5)
+- Nanoparticle characterization (proficiency 5/5)
+- Scale-up engineering (proficiency 4/5)
+- Techno-economic analysis (proficiency 3/5)
+
+PROJECTS
+- SYN-P1289: Nanoplastic separation: nanofibre affinity layers for drinking-water source samples (incomplete particle recovery)
+  Area: Water for Life | Stage: Prototype
+  Summary: This fictional study will investigate nanofibre affinity layers to separate nanoscale polymer particles while tracking recovery losses for drinking-water source samples. It will compare a candidate design with a predefined internal control while varying conditions associated with incomplete particle recovery. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Develop the nanofibre affinity layers workflow and troubleshoot incomplete particle recovery.
+- SYN-P1433: Nanoplastic separation: reversible coagulation for industrial wash streams (analytical detection limits)
+  Area: Water for Life | Stage: Prototype
+  Summary: This fictional study will investigate reversible coagulation to separate nanoscale polymer particles while tracking recovery losses for industrial wash streams. It will compare a candidate design with a predefined internal control while varying conditions associated with analytical detection limits. The work will record performance, resource use and failure modes before deciding whether further development is justified.
+  Personal contribution: Develop the reversible coagulation workflow and troubleshoot analytical detection limits.
+
+LACKING OR COULD BENEFIT FROM
+- [High; Expertise; SYN-P1433] I lack hands-on depth in membrane engineering and would benefit from a collaborator to help interpret analytical detection limits.
+- [High; Equipment; SYN-P1289] I need reliable booking time on a nanoparticle tracking instrument and separation test cell so that I can finish repeat measurements.
+
+DESIRED OUTCOMES
+- [Research; 12 months; SYN-P1433] I want to demonstrate a 15% reduction in residual nanoplastic concentration after separation relative to the study's predefined internal control.
+- [Development; 18 months; SYN-P1433] I want to turn the method into a validated protocol and use it as the basis of an independent funding application.
+- [Impact; 30 months; SYN-P1433] I want to document the resource-use trade-offs and practical limitations of reversible coagulation for industrial wash streams.
 
 ================================================================================
 SYN-R0754 | Selin Pellegrini | PhD

@@ -40,7 +40,7 @@ Personal needs and outcomes reference a project that person participates in, usi
 
 Proficiency is fictional: 1 introductory, 2 assisted, 3 independent practitioner, 4 advanced, 5 specialist. The generated offers use levels 3–5.
 
-There are 250 people and 375 projects in each area. Exactly 200 people have each project count from one to five. The default seed produces 937 shared projects and 263 projects with teams spanning primary areas. These are generation choices, not estimates of a real institution.
+The current demo retains 664 people from the original balanced dataset. Sustainable Energy and Water for Life each have 166 researchers, Materials Circularity has 249, and Green Robotics has 83. Relative to the mean of 166, these are 1×, 1×, 1.5× and 0.5×. Sampling removes people without renumbering surviving records or changing their 1–5 project memberships. Projects without any remaining members are removed. The result has 1,192 projects, including 573 shared projects and 142 projects with teams spanning primary areas. These are generation choices, not estimates of a real institution.
 
 Projects represent studies or work packages, not necessarily funded grants. A PhD researcher can therefore participate in several projects without leading a grant.
 
@@ -62,4 +62,4 @@ The public GitHub Pages version bundles the same SQLite database and uses sql.js
 
 `GET /api/network` returns every researcher as a node and every distinct pair of people sharing a project as a link. A self-join on `researcher_projects` finds these pairs, with the lower researcher ID first to avoid duplicates. Each link carries its number of shared projects. A node's degree counts distinct collaborators, not memberships or projects.
 
-The default dataset has 1,000 nodes and 2,237 links. Researchers without a collaborator remain visible. Canvas draws a deterministic layout grouped by primary area, with higher-degree nodes nearer each group's centre. Positions and distances do not imply similarity or relationship strength. These are existing project relationships in the fictional data; expertise-based suggestions are separate and appear in profiles.
+The default dataset has 664 nodes and 1,055 links. Researchers without a collaborator remain visible. Canvas draws a deterministic layout grouped by primary area, with higher-degree nodes nearer each group's centre. Cluster footprints scale in proportion to each area's researcher count. Positions and distances do not imply similarity or relationship strength. These are existing project relationships in the fictional data; expertise-based suggestions are separate and appear in profiles.

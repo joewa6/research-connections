@@ -6,13 +6,13 @@ A searchable directory of fictional researchers and projects. Find people by the
 
 The interface uses a search bar. No SQL knowledge is needed.
 
-The workspace puts an interactive network beside the searchable directory, with a stacked layout on smaller screens. The network shows all 1,000 people and 2,237 shared-project connections. Click a person to open their profile, drag to explore, or use the zoom controls. The area legend highlights each research group; the person selector offers a keyboard alternative.
+The workspace puts an interactive network beside the searchable directory, with a stacked layout on smaller screens. The network shows all 664 people and 1,055 shared-project connections. Click a person to open their profile, drag to explore, or use the zoom controls. The area legend highlights each research group; the person selector offers a keyboard alternative.
 
 Selecting a person in either the directory or network opens their profile beside the graph and focuses their current collaborators. The network selector opens the same profile. Follow a collaborator to update both views, use **Previous profile** to retrace your steps, or **Results** to return to the same search, filters and page. Current collaborators are linked by existing shared projects; expertise suggestions remain a separate section.
 
 Use **Cross-area links only** to show existing shared-project connections between people with different primary research areas. This does not infer new collaborations. Selecting another person restores all their links. Reset restores the view around the selected person; returning to results clears that selection.
 
-Colours show primary research areas, and larger dots indicate more collaborators. The network always shows the full dataset, independent of search filters. Positions group people by area; distances are not a measure of similarity.
+Colours show primary research areas, and larger dots indicate more collaborators. Cluster footprints scale with researcher counts. Unselected researchers retain muted colour when a person is selected. The network always shows the full dataset, independent of search filters. Positions group people by area; distances are not a measure of similarity.
 
 ## Run locally
 
@@ -43,7 +43,7 @@ npm test
 
 Serve `dist/` with a local HTTP server to preview it. Opening `index.html` directly as a file will not work because the browser needs to fetch the database and start its worker.
 
-The build packages the existing HTML/CSS, a pinned copy of [sql.js](https://sql.js.org/), and the complete fictional SQLite database. It does not require a hosted Python service, API credentials, or an external runtime CDN. Searches run in a background worker so the network remains interactive. Visitors download about 7 MB of assets on their first visit, including the dataset; they cannot modify the shared data.
+The build packages the existing HTML/CSS, a pinned copy of [sql.js](https://sql.js.org/), and the complete fictional SQLite database. It does not require a hosted Python service, API credentials, or an external runtime CDN. Searches run in a background worker so the network remains interactive. Visitors download about 5 MB of assets on their first visit, including the dataset; they cannot modify the shared data.
 
 ## Search
 
@@ -70,10 +70,10 @@ A person's profile also offers potential collaborators based on matching experti
 
 ## Dataset
 
-- 1,000 fictional researchers: 150 PIs, 350 post-docs and 500 PhD researchers.
-- 1,500 projects and 3,000 researcher–project links.
+- 664 fictional researchers: 97 PIs, 232 post-docs and 335 PhD researchers.
+- 1,192 projects and 1,987 researcher–project links.
 - Each person has 1–5 projects, capabilities, support needs and desired outcomes.
-- Four areas: Sustainable Energy, Materials Circularity, Green Robotics and Water for Life.
+- Primary areas: Sustainable Energy 166, Materials Circularity 249, Green Robotics 83, Water for Life 166. The mean is 166, giving ratios of 1×, 1.5×, 0.5× and 1×.
 
 The research themes are inspired by [IIT's SUSTech programme](https://sustech.iit.it/research). **Research Connections is an independent prototype, not an IIT or SUSTech product.** Every person, project, capability, opinion and outcome is invented. No actual staff records were scraped. Numerical outcomes are hypothetical targets, not measured results.
 
@@ -112,5 +112,7 @@ The server binds to `127.0.0.1`, opens SQLite in read-only mode, and accepts par
 ```bash
 conda run -n research-connections python scripts/generate_dataset.py --seed 20261126 --force
 ```
+
+The default `--distribution uneven` starts from the original balanced 1,000-person dataset and deterministically removes researchers by primary area. Retained IDs, profiles and memberships stay intact; projects without remaining members are removed. Use `--distribution balanced` to reproduce the original dataset.
 
 This replaces the generated database and exports. For a separate variation, use `--seed 42 --output data_seed42`. Large nested JSON exports are generated locally and excluded from Git because they duplicate the database.

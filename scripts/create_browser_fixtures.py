@@ -4,6 +4,7 @@ Run with the project's conda environment after intentionally changing API result
 The browser tests compare the complete response, including excerpts and ordering.
 """
 import hashlib
+from contextlib import closing
 import json
 from pathlib import Path
 import sys
@@ -30,9 +31,14 @@ def fingerprint(value):
 
 
 paths = ['/api/overview', '/api/network']
-for kind, identifiers in [('researchers', [1, 401, 1000]), ('projects', [1, 750, 1500])]:
+with closing(server.connect()) as db:
+    samples = {}
+    for kind, key in [('researchers', 'researcher_id'), ('projects', 'project_id')]:
+        identifiers = [row[0] for row in db.execute(f'SELECT {key} FROM {kind} ORDER BY {key}')]
+        samples[kind] = [identifiers[0], identifiers[len(identifiers) // 2], identifiers[-1]]
+for kind, identifiers in samples.items():
     paths.extend(f'/api/{kind}/{identifier}' for identifier in identifiers)
-for identifier in [1, 401, 1000]:
+for identifier in samples['researchers']:
     paths.append(f'/api/researchers/{identifier}/collaborators')
 for kind in ['researchers', 'projects']:
     for query in ['', 'carbon', 'cellulose', 'cellulose OR biocomposites', 'carbon capture',

@@ -7,10 +7,10 @@
   <meta name="description" content="Search a fictional research community by topic, expertise, support needs and desired outcomes.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="./styles.css?v=cards-5">
+  <link rel="stylesheet" href="./styles.css?v=uneven-6">
   <!-- hosted-api -->
-  <script src="./app.js?v=cards-5" defer></script>
-  <script src="./network.js?v=cards-5" defer></script>
+  <script src="./app.js?v=uneven-6" defer></script>
+  <script src="./network.js?v=uneven-6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to search</a>
@@ -24,7 +24,7 @@
     <div class="workspace">
     <section class="network-section" aria-labelledby="network-title">
       <div class="network-heading"><div><h2 id="network-title">Collaboration network</h2><p id="network-count">Shared projects connect researchers.</p></div></div>
-      <div class="network-stage"><canvas id="network-canvas" role="img" aria-label="Network of 1,000 fictional researchers. Lines connect people who share a project. Use the person selector below as a text alternative."></canvas><p id="network-loading" class="network-loading" role="status">Drawing the network…</p><div class="network-tools" aria-label="Network zoom"><button id="network-zoom-out" aria-label="Zoom out">−</button><button id="network-reset" aria-label="Reset network view">Reset</button><button id="network-zoom-in" aria-label="Zoom in">+</button></div><label class="network-toggle"><input id="network-cross-area" type="checkbox">Cross-area links only</label><p class="network-instruction">Drag to pan <span>·</span> Select a person to explore</p></div>
+      <div class="network-stage"><canvas id="network-canvas" role="img" aria-label="Network of fictional researchers. Lines connect people who share a project. Use the person selector below as a text alternative."></canvas><p id="network-loading" class="network-loading" role="status">Drawing the network…</p><div class="network-tools" aria-label="Network zoom"><button id="network-zoom-out" aria-label="Zoom out">−</button><button id="network-reset" aria-label="Reset network view">Reset</button><button id="network-zoom-in" aria-label="Zoom in">+</button></div><label class="network-toggle"><input id="network-cross-area" type="checkbox">Cross-area links only</label><p class="network-instruction">Drag to pan <span>·</span> Select a person to explore</p></div>
       <div class="network-legend" id="network-legend" aria-label="Highlight a research area"></div>
       <div class="network-bottom"><p id="network-selection" aria-live="polite">Select a researcher to trace their connections.</p><div class="network-person-control"><label class="sr-only" for="network-person">Select a person in the network</label><select id="network-person"><option value="">Find a person in the network…</option></select><button id="network-open-person" class="outline-button" disabled>Open profile ↗</button></div></div>
       <p class="network-note">Dots represent people. Size reflects collaborator count. Positions group research areas, not similarity. Lines show existing shared projects.</p>
@@ -56,6 +56,6 @@
     </div>
     <footer><span>Research Connections <span class="footer-divider">/</span> Independent prototype. All records are fictional.</span><a id="source-link" href="https://github.com/joewa6/research-connections" target="_blank" rel="noreferrer">Source on GitHub ↗</a></footer>
   </main>
-  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-toolbar"><button id="close-about" class="close-button" aria-label="Close about the data">×</button></div><div class="about-content"><h2 id="about-title">About this dataset</h2><p>This is a working prototype with 1,000 fictional researchers, 1,500 projects and 3,000 researcher–project links. Each person has 1–5 projects.</p><p>Profiles include their research, expertise, support needs and desired outcomes. Shared projects connect people across four sustainability research areas.</p><p>The themes are inspired by <a href="https://sustech.iit.it/research" target="_blank" rel="noreferrer">IIT's SUSTech programme</a>. This independent prototype is not affiliated with IIT and does not describe its researchers or projects.</p><p>Search uses literal text. Collaborator suggestions match expertise tags; they do not assess availability or scientific suitability.</p><p class="muted">Built with SQLite and Python. The dataset stays read-only.</p></div></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-toolbar"><button id="close-about" class="close-button" aria-label="Close about the data">×</button></div><div class="about-content"><h2 id="about-title">About this dataset</h2><p id="dataset-description">This is a working prototype with fictional researchers and projects. Each person has 1–5 projects.</p><p>Profiles include their research, expertise, support needs and desired outcomes. Shared projects connect people across four sustainability research areas.</p><p>The themes are inspired by <a href="https://sustech.iit.it/research" target="_blank" rel="noreferrer">IIT's SUSTech programme</a>. This independent prototype is not affiliated with IIT and does not describe its researchers or projects.</p><p>Search uses literal text. Collaborator suggestions match expertise tags; they do not assess availability or scientific suitability.</p><p class="muted">Built with SQLite and Python. The dataset stays read-only.</p></div></dialog>
 </body>
 </html>

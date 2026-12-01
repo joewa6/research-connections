@@ -27,15 +27,17 @@
     worldHeight = compact ? 650 : 560;
     centers = compact ? [[165, 180], [435, 180], [165, 465], [435, 465]]
       : [[270, 160], [730, 160], [270, 410], [730, 410]];
+    const largestArea = Math.max(...graph.areas.map(area => graph.nodes.filter(node => node.area_id === area.area_id).length));
     graph.areas.forEach((area, index) => {
       const members = graph.nodes.filter(node => node.area_id === area.area_id)
         .sort((a, b) => b.degree - a.degree || a.id - b.id);
+      const areaScale = Math.sqrt(members.length / largestArea);
       members.forEach((node, rank) => {
         const angle = rank * 2.39996323 + index * 0.7;
         const radius = Math.sqrt((rank + 0.5) / members.length);
         const uneven = 1 + 0.07 * Math.sin(angle * 3 + index);
-        node.x = centers[index][0] + Math.cos(angle) * radius * (compact ? 133 : 208) * uneven;
-        node.y = centers[index][1] + Math.sin(angle) * radius * (compact ? 119 : 105) * uneven;
+        node.x = centers[index][0] + Math.cos(angle) * radius * (compact ? 133 : 208) * uneven * areaScale;
+        node.y = centers[index][1] + Math.sin(angle) * radius * (compact ? 119 : 105) * uneven * areaScale;
       });
     });
     fit = Math.min(width / worldWidth, height / worldHeight);
@@ -74,7 +76,7 @@
       if (crossAreaOnly && source.area_id === target.area_id) continue;
       const focused = focus && (edge.source === focus.id || edge.target === focus.id);
       const inArea = !activeArea || source.area_id === activeArea || target.area_id === activeArea;
-      context.globalAlpha = focus ? (focused ? 0.85 : 0.008) : (inArea ? (crossAreaOnly ? 0.24 : 0.17) : 0.025);
+      context.globalAlpha = focus ? (focused ? 0.85 : 0.04) : (inArea ? (crossAreaOnly ? 0.24 : 0.17) : 0.075);
       context.strokeStyle = focused ? colors[focus.area_id] : '#8195a6';
       context.lineWidth = focused ? 1.25 : 0.65;
       const a = points.get(edge.source), b = points.get(edge.target);
@@ -86,7 +88,7 @@
     for (const node of graph.nodes) {
       const point = points.get(node.id);
       const emphasized = focus ? node.id === focus.id || connected.has(node.id) : !activeArea || node.area_id === activeArea;
-      context.globalAlpha = emphasized ? 0.95 : 0.07;
+      context.globalAlpha = emphasized ? 0.95 : 0.4;
       context.fillStyle = colors[node.area_id];
       context.beginPath();
       context.arc(point.x, point.y, nodeRadius(node) + (selected?.id === node.id ? 2 : 0), 0, Math.PI * 2);
@@ -121,7 +123,7 @@
       graph.areas.forEach((area, index) => {
         const point = screenPoint({x: centers[index][0], y: centers[index][1] - (width < 600 ? 139 : 123)});
         context.fillStyle = colors[area.area_id];
-        context.globalAlpha = !activeArea || activeArea === area.area_id ? 1 : 0.3;
+        context.globalAlpha = !activeArea || activeArea === area.area_id ? 1 : 0.55;
         context.fillText(area.name, point.x, point.y);
       });
     }
@@ -279,6 +281,7 @@
         neighbors.get(edge.target).add(edge.source);
       });
       document.querySelector('#network-count').textContent = `${graph.nodes.length.toLocaleString()} researchers · ${graph.links.length.toLocaleString()} shared-project connections`;
+      canvas.setAttribute('aria-label', `Network of ${graph.nodes.length} fictional researchers. Lines connect people who share a project. Use the person selector below as a text alternative.`);
       const options = document.createDocumentFragment();
       [...graph.nodes].sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id).forEach(node => {
         const option = document.createElement('option');
@@ -293,7 +296,8 @@
         const dot = document.createElement('i');
         dot.className = `network-color-${area.area_id}`;
         dot.setAttribute('aria-hidden', 'true');
-        button.append(dot, document.createTextNode(area.name));
+        const count = graph.nodes.filter(node => node.area_id === area.area_id).length;
+        button.append(dot, document.createTextNode(`${area.name} (${count})`));
         button.addEventListener('click', () => {
           const nextArea = activeArea === area.area_id ? null : area.area_id;
           clearSelection();

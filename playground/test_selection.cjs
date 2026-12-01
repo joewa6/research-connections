@@ -77,7 +77,7 @@ test('network selector and canvas clicks open the inline profile', async t => {
   choose(115);await loaded(115);
   assert.equal($('#profile-title').textContent,'Ada Ferreira');
   $('#close-profile').click();
-  await until(()=>arcs.length===1000);
+  await until(()=>arcs.length===service.request('/api/network').nodes.length);
   const point=arcs[0], canvas=$('#network-canvas');
   for(const type of ['pointerdown','pointerup']) canvas.dispatchEvent(new window.MouseEvent(type,{bubbles:true,button:0,clientX:point.x,clientY:point.y}));
   await until(()=>!$('#profile-view').hidden && $('#profile-title')?.textContent!=='Loading profile…');

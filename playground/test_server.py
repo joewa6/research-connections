@@ -1,6 +1,7 @@
 """Run with: conda run -n base python -m unittest discover -s playground -v."""
 
 import hashlib
+from contextlib import closing
 import sqlite3
 import unittest
 
@@ -113,26 +114,26 @@ class SearchTests(unittest.TestCase):
     def test_pagination_has_no_repeated_people(self):
         first = server.search('researchers', {})
         second = server.search('researchers', {'offset':[str(server.PAGE_SIZE)]})
-        self.assertEqual(first['total'], 1000)
+        self.assertEqual(first['total'], 664)
         self.assertEqual(len(first['rows']), server.PAGE_SIZE)
         self.assertFalse({r['researcher_id'] for r in first['rows']} & {r['researcher_id'] for r in second['rows']})
         last = server.search('researchers', {'offset':['99999']})
-        self.assertEqual(last['offset'], 990)
-        self.assertEqual(len(last['rows']), 10)
+        self.assertEqual(last['offset'], 660)
+        self.assertEqual(len(last['rows']), 4)
 
     def test_profiles_and_collaborator_relationships(self):
-        person = server.detail('researchers', 1)
-        self.assertEqual(person['full_name'], 'Esra DeSantis')
+        person = server.detail('researchers', 401)
+        self.assertEqual(person['full_name'], 'Ada Amato')
         for project in person['projects']:
             detail = server.detail('projects', project['project_id'])
-            self.assertIn(1, [row['researcher_id'] for row in detail['researchers']])
+            self.assertIn(401, [row['researcher_id'] for row in detail['researchers']])
         self.assertIsNone(server.detail('researchers', -1))
-        matches = server.collaborators(1)
+        matches = server.collaborators(401)
         self.assertTrue(matches)
-        self.assertTrue(all(row['provider_id'] != 1 and row['proficiency'] >= 4 for row in matches))
+        self.assertTrue(all(row['provider_id'] != 401 and row['proficiency'] >= 4 for row in matches))
         connection = server.connect()
         for match in matches:
-            shared = connection.execute('SELECT 1 FROM researcher_projects a JOIN researcher_projects b USING(project_id) WHERE a.researcher_id=1 AND b.researcher_id=?', (match['provider_id'],)).fetchone()
+            shared = connection.execute('SELECT 1 FROM researcher_projects a JOIN researcher_projects b USING(project_id) WHERE a.researcher_id=401 AND b.researcher_id=?', (match['provider_id'],)).fetchone()
             self.assertIsNone(shared)
         connection.close()
 
@@ -150,13 +151,15 @@ class SearchTests(unittest.TestCase):
                 server.search('researchers', parameters)
 
     def test_counts(self):
-        self.assertEqual(server.overview()['counts'], {'researchers':1000,'projects':1500,'researcher_projects':3000})
+        self.assertEqual(server.overview()['counts'], {'researchers':664,'projects':1192,'researcher_projects':1987})
+        with closing(server.connect()) as connection:
+            self.assertEqual(dict(connection.execute('SELECT primary_area_id,count(*) FROM researchers GROUP BY primary_area_id')), {1:166,2:249,3:83,4:166})
 
     def test_network_has_exact_shared_project_relationships(self):
         graph = server.network()
-        self.assertEqual(len(graph['nodes']), 1000)
-        self.assertEqual(len(graph['links']), 2237)
-        self.assertEqual(len({node['id'] for node in graph['nodes']}), 1000)
+        self.assertEqual(len(graph['nodes']), 664)
+        self.assertEqual(len(graph['links']), 1055)
+        self.assertEqual(len({node['id'] for node in graph['nodes']}), 664)
         self.assertEqual(sum(node['degree'] for node in graph['nodes']), 2 * len(graph['links']))
         connection = server.connect()
         memberships = {}

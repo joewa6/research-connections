@@ -6,6 +6,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import sqlite3
+from dataset_config import AREA_DISTRIBUTIONS
 
 
 def validate(db_path, profiles_path=None, sample_path=None):
@@ -20,14 +21,16 @@ def validate(db_path, profiles_path=None, sample_path=None):
               for row in db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")}
     checks['sqlite_integrity'] = scalar('PRAGMA integrity_check') == 'ok'
     checks['foreign_keys'] = not list(db.execute('PRAGMA foreign_key_check'))
-    checks['exactly_1000_researchers'] = counts['researchers'] == 1000
-    checks['exactly_1500_projects'] = counts['projects'] == 1500
-    checks['exactly_3000_memberships'] = counts['researcher_projects'] == 3000
+    metadata = dict(db.execute('SELECT key,value FROM metadata'))
+    targets = AREA_DISTRIBUTIONS[metadata.get('area_distribution', 'balanced')]
+    checks['requested_researcher_count'] = counts['researchers'] == sum(targets.values())
+    checks['projects_retained_from_base'] = 0 < counts['projects'] <= 1500
+    checks['memberships_within_limits'] = counts['researchers'] <= counts['researcher_projects'] <= 5 * counts['researchers']
     checks['four_areas_and_32_topics'] = counts['research_areas'] == 4 and counts['topics'] == 32
     distribution = dict(db.execute('SELECT n, count(*) FROM (SELECT r.researcher_id, count(rp.project_id) AS n FROM researchers r LEFT JOIN researcher_projects rp USING(researcher_id) GROUP BY r.researcher_id) GROUP BY n'))
-    checks['one_to_five_distinct_projects_per_person'] = distribution == {1: 200, 2: 200, 3: 200, 4: 200, 5: 200}
+    checks['one_to_five_distinct_projects_per_person'] = set(distribution) <= set(range(1, 6)) and sum(distribution.values()) == counts['researchers']
     roles = dict(db.execute('SELECT role, count(*) FROM researchers GROUP BY role'))
-    checks['role_distribution'] = roles == {'PI': 150, 'Post-doc': 350, 'PhD': 500}
+    checks['all_three_roles_present'] = set(roles) == {'PI', 'Post-doc', 'PhD'}
     checks['all_people_and_projects_marked_synthetic'] = scalar('SELECT count(*) FROM researchers WHERE is_synthetic<>1') == 0 and scalar('SELECT count(*) FROM projects WHERE is_synthetic<>1') == 0
     checks['every_project_has_1_to_8_members'] = scalar('SELECT count(*) FROM (SELECT p.project_id, count(rp.researcher_id) AS n FROM projects p LEFT JOIN researcher_projects rp USING(project_id) GROUP BY p.project_id HAVING n NOT BETWEEN 1 AND 8)') == 0
     checks['every_topic_has_projects'] = scalar('SELECT count(*) FROM topics t WHERE NOT EXISTS (SELECT 1 FROM projects p WHERE p.topic_id=t.topic_id)') == 0
@@ -48,8 +51,8 @@ def validate(db_path, profiles_path=None, sample_path=None):
         checks[f'{table}_{column}_nonempty'] = scalar(f"SELECT count(*) FROM {table} WHERE {column} IS NULL OR length(trim({column}))=0") == 0
 
     areas = [dict(row) for row in db.execute('SELECT a.name, (SELECT count(*) FROM researchers r WHERE r.primary_area_id=a.area_id) AS researchers, (SELECT count(*) FROM projects p JOIN topics t USING(topic_id) WHERE t.area_id=a.area_id) AS projects FROM research_areas a ORDER BY a.area_id')]
-    checks['balanced_areas'] = all(a['researchers'] == 250 and a['projects'] == 375 for a in areas)
-    checks['overview_views_complete'] = scalar('SELECT count(*) FROM v_researcher_overview') == 1000 and scalar('SELECT count(*) FROM v_project_overview') == 1500
+    checks['requested_area_distribution'] = dict(db.execute('SELECT primary_area_id,count(*) FROM researchers GROUP BY primary_area_id')) == targets
+    checks['overview_views_complete'] = scalar('SELECT count(*) FROM v_researcher_overview') == counts['researchers'] and scalar('SELECT count(*) FROM v_project_overview') == counts['projects']
     matches = list(db.execute('SELECT * FROM v_potential_collaborators WHERE cross_area=1 LIMIT 5'))
     checks['cross_area_matching_examples_exist'] = len(matches) == 5
 
@@ -89,7 +92,7 @@ def validate(db_path, profiles_path=None, sample_path=None):
             if person['can_offer'] != expected_offers:
                 export_errors.append(f'capability mismatch for {rid}')
         export_count = len(seen)
-        checks['all_1000_profiles_exported_exactly_once'] = seen == set(range(1, 1001)) and not any('duplicate' in e for e in export_errors)
+        checks['all_profiles_exported_exactly_once'] = seen == {row[0] for row in db.execute('SELECT researcher_id FROM researchers')} and not any('duplicate' in e for e in export_errors)
         checks['nested_export_matches_database'] = not export_errors
     else:
         export_errors = []

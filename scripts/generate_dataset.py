@@ -15,6 +15,7 @@ import tempfile
 
 from catalogue import AREAS, COMMON_SKILLS, FAMILY_NAMES, GIVEN_NAMES, TOPICS
 from validate_dataset import validate
+from dataset_config import AREA_DISTRIBUTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SEED = 20261126
@@ -335,7 +336,32 @@ def export_profiles(db, destination):
     (destination / 'sample_profiles.txt').write_text('\n'.join(lines), encoding='utf-8')
 
 
-def generate(destination, seed, force):
+def thin_research_areas(db, seed, distribution):
+    """Keep a deterministic subset, retaining IDs and all surviving memberships."""
+    rng = random.Random(seed)
+    db.execute('CREATE TEMP TABLE removed_researchers (researcher_id INTEGER PRIMARY KEY)')
+    for area_id, target in AREA_DISTRIBUTIONS[distribution].items():
+        ids = [row[0] for row in db.execute('SELECT researcher_id FROM researchers WHERE primary_area_id=? ORDER BY researcher_id', (area_id,))]
+        removed = rng.sample(ids, len(ids) - target)
+        db.executemany('INSERT INTO removed_researchers VALUES (?)', [(rid,) for rid in removed])
+    for table in ['researcher_needs', 'researcher_outcomes', 'researcher_capabilities', 'researcher_projects', 'researchers']:
+        db.execute(f'DELETE FROM {table} WHERE researcher_id IN (SELECT researcher_id FROM removed_researchers)')
+    db.execute('CREATE TEMP TABLE removed_projects AS SELECT project_id FROM projects WHERE NOT EXISTS (SELECT 1 FROM researcher_projects rp WHERE rp.project_id=projects.project_id)')
+    for table in ['project_needs', 'project_outcomes', 'projects']:
+        db.execute(f'DELETE FROM {table} WHERE project_id IN (SELECT project_id FROM removed_projects)')
+    counts = {table: db.execute(f'SELECT count(*) FROM {table}').fetchone()[0]
+              for table in ['researchers', 'projects', 'researcher_projects']}
+    db.executemany('INSERT OR REPLACE INTO metadata VALUES (?, ?)', [
+        ('area_distribution', distribution),
+        ('scope', f"{counts['researchers']} fictional researchers; {counts['projects']} unique projects; {counts['researcher_projects']} memberships; 1-5 projects per person."),
+        ('assignment_rule', 'Generated from the balanced base, then sampled by primary area without renumbering. Each retained person keeps all 1-5 projects. Projects with no remaining members are removed.'),
+        ('researchers_per_area', json.dumps(AREA_DISTRIBUTIONS[distribution], sort_keys=True)),
+    ])
+    db.execute('DROP TABLE removed_researchers')
+    db.execute('DROP TABLE removed_projects')
+
+
+def generate(destination, seed, force, distribution='uneven'):
     destination.mkdir(parents=True, exist_ok=True)
     artifact_names = ['sustech_synthetic.sqlite', 'researcher_profiles.jsonl', 'sample_profiles.json', 'sample_profiles.txt', 'validation_report.json']
     existing = [str(destination / name) for name in artifact_names if (destination / name).exists()]
@@ -376,7 +402,9 @@ def generate(destination, seed, force):
             insert_rows(db, 'researcher_outcomes', person_outcomes)
             insert_rows(db, 'project_needs', project_needs)
             insert_rows(db, 'project_outcomes', project_outcomes)
+            thin_research_areas(db, seed, distribution)
             db.commit()
+            db.execute('VACUUM')
             export_profiles(db, staged)
         db.close()
         report = validate(db_path, staged / 'researcher_profiles.jsonl', staged / 'sample_profiles.json')
@@ -394,5 +422,6 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, default=DEFAULT_SEED)
     parser.add_argument('--output', type=Path, default=ROOT / 'data')
     parser.add_argument('--force', action='store_true', help='Replace the five generated dataset files.')
+    parser.add_argument('--distribution', choices=AREA_DISTRIBUTIONS, default='uneven', help='Primary-area researcher counts; uneven is the current demo.')
     args = parser.parse_args()
-    generate(args.output.resolve(), args.seed, args.force)
+    generate(args.output.resolve(), args.seed, args.force, args.distribution)

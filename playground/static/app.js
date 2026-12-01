@@ -250,6 +250,7 @@ async function init() {
   try {
     const overview = await api('/api/overview');
     $('#dataset-size').textContent = `${formatNumber(overview.counts.researchers)} people · ${formatNumber(overview.counts.projects)} projects · Four research areas`;
+    $('#dataset-description').textContent = `This is a working prototype with ${formatNumber(overview.counts.researchers)} fictional researchers, ${formatNumber(overview.counts.projects)} projects and ${formatNumber(overview.counts.researcher_projects)} researcher–project links. Each person has 1–5 projects.`;
     $('#area-filter').innerHTML = '<option value="">All areas</option>' + overview.areas.map(area => `<option value="${area.area_id}">${esc(area.name)}</option>`).join('');
     readLocation();
     await search(false);
