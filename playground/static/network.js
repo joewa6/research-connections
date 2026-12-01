@@ -14,6 +14,7 @@
   let zoom = 1, panX = 0, panY = 0, selected = null, hovered = null, activeArea = null;
   let drag = null, frame = null;
   let crossAreaOnly = false;
+  let pendingSelection = null;
 
   function scheduleDraw() {
     if (frame !== null) return;
@@ -49,6 +50,7 @@
     canvas.height = Math.round(height * resolution);
     context.setTransform(resolution, 0, 0, resolution, 0, 0);
     positionNodes();
+    if (selected) framePerson(selected);
     scheduleDraw();
   }
 
@@ -64,7 +66,7 @@
   function draw() {
     if (!graph) return;
     context.clearRect(0, 0, width, height);
-    const focus = hovered || selected;
+    const focus = selected || hovered;
     const connected = focus ? new Set([...neighbors.get(focus.id)].filter(id => !crossAreaOnly || nodesById.get(id).area_id !== focus.area_id)) : null;
     const points = new Map(graph.nodes.map(node => [node.id, screenPoint(node)]));
     for (const edge of graph.links) {
@@ -72,7 +74,7 @@
       if (crossAreaOnly && source.area_id === target.area_id) continue;
       const focused = focus && (edge.source === focus.id || edge.target === focus.id);
       const inArea = !activeArea || source.area_id === activeArea || target.area_id === activeArea;
-      context.globalAlpha = focus ? (focused ? 0.85 : 0.035) : (inArea ? (crossAreaOnly ? 0.24 : 0.17) : 0.025);
+      context.globalAlpha = focus ? (focused ? 0.85 : 0.008) : (inArea ? (crossAreaOnly ? 0.24 : 0.17) : 0.025);
       context.strokeStyle = focused ? colors[focus.area_id] : '#8195a6';
       context.lineWidth = focused ? 1.25 : 0.65;
       const a = points.get(edge.source), b = points.get(edge.target);
@@ -84,10 +86,10 @@
     for (const node of graph.nodes) {
       const point = points.get(node.id);
       const emphasized = focus ? node.id === focus.id || connected.has(node.id) : !activeArea || node.area_id === activeArea;
-      context.globalAlpha = emphasized ? 0.95 : 0.13;
+      context.globalAlpha = emphasized ? 0.95 : 0.07;
       context.fillStyle = colors[node.area_id];
       context.beginPath();
-      context.arc(point.x, point.y, nodeRadius(node), 0, Math.PI * 2);
+      context.arc(point.x, point.y, nodeRadius(node) + (selected?.id === node.id ? 2 : 0), 0, Math.PI * 2);
       context.fill();
       if (focus && node.id === focus.id) {
         context.globalAlpha = 1;
@@ -142,7 +144,7 @@
   }
 
   function updateCaption() {
-    const node = hovered || selected;
+    const node = selected || hovered;
     selectionText.textContent = node
       ? `${node.name} · ${node.role} · ${node.project_count} ${node.project_count === 1 ? 'project' : 'projects'} · ${node.degree} ${node.degree === 1 ? 'collaborator' : 'collaborators'}`
       : defaultCaption;
@@ -152,8 +154,41 @@
     selected = node;
     personSelect.value = node ? String(node.id) : '';
     openButton.disabled = !node;
+    document.querySelector('#network-title').textContent = node ? node.name + ' · connections' : 'Collaboration network';
+    document.querySelector('#network-count').textContent = node
+      ? node.degree + ' current collaborators · ' + node.project_count + ' projects'
+      : graph.nodes.length.toLocaleString() + ' researchers · ' + graph.links.length.toLocaleString() + ' shared-project connections';
     updateCaption();
     scheduleDraw();
+  }
+
+  function framePerson(node) {
+    const group = [node, ...[...neighbors.get(node.id)].map(id => nodesById.get(id))];
+    const xs = group.map(person => person.x), ys = group.map(person => person.y);
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    zoom = Math.min(2.8, Math.max(0.7, Math.min((width - 100) / ((right - left || 1) * fit), (height - 110) / ((bottom - top || 1) * fit))));
+    panX = -((left + right) / 2 - worldWidth / 2) * fit * zoom;
+    panY = -((top + bottom) / 2 - worldHeight / 2) * fit * zoom;
+  }
+
+  function applySelection(record) {
+    pendingSelection = record;
+    if (!graph || !nodesById) return;
+    hovered = null;
+    activeArea = null;
+    document.querySelectorAll('#network-legend button').forEach(button => button.setAttribute('aria-pressed', 'false'));
+    const node = record?.kind === 'researchers' ? nodesById.get(Number(record.id)) : null;
+    crossAreaOnly = false;
+    document.querySelector('#network-cross-area').checked = false;
+    if (node) framePerson(node);
+    else { zoom = 1; panX = 0; panY = 0; }
+    selectPerson(node || null);
+  }
+
+  document.addEventListener('research-selection-change', event => applySelection(event.detail));
+
+  function clearSelection() {
+    document.dispatchEvent(new CustomEvent('research-selection-clear'));
   }
 
   function openPerson(node) {
@@ -172,7 +207,9 @@
     crossAreaOnly = false;
     document.querySelector('#network-cross-area').checked = false;
     document.querySelectorAll('#network-legend button').forEach(button => button.setAttribute('aria-pressed', 'false'));
-    selectPerson(null);
+    if (selected) framePerson(selected);
+    updateCaption();
+    scheduleDraw();
   }
 
   function bindControls() {
@@ -183,11 +220,8 @@
     personSelect.addEventListener('change', () => {
       hovered = null;
       const node = nodesById.get(Number(personSelect.value));
-      if (node) {
-        panX = -(node.x - worldWidth / 2) * fit * zoom;
-        panY = -(node.y - worldHeight / 2) * fit * zoom;
-      }
-      selectPerson(node || null);
+      if (node) openPerson(node);
+      else clearSelection();
     });
     openButton.addEventListener('click', () => openPerson(selected));
     canvas.addEventListener('pointerdown', event => {
@@ -224,8 +258,8 @@
       const point = pointerPosition(event);
       if (!drag.moved) {
         const node = hitTest(point.x, point.y);
-        selectPerson(node);
-        openPerson(node);
+        if (node) openPerson(node);
+        else clearSelection();
       }
       drag = null;
       canvas.classList.remove('is-dragging');
@@ -237,7 +271,7 @@
 
   async function initialize() {
     try {
-      graph = await api('/api/network');
+      graph = await loadNetwork();
       nodesById = new Map(graph.nodes.map(node => [node.id, node]));
       neighbors = new Map(graph.nodes.map(node => [node.id, new Set()]));
       graph.links.forEach(edge => {
@@ -261,9 +295,11 @@
         dot.setAttribute('aria-hidden', 'true');
         button.append(dot, document.createTextNode(area.name));
         button.addEventListener('click', () => {
-          activeArea = activeArea === area.area_id ? null : area.area_id;
+          const nextArea = activeArea === area.area_id ? null : area.area_id;
+          clearSelection();
+          activeArea = nextArea;
           hovered = null;
-          selectPerson(null);
+          scheduleDraw();
           document.querySelectorAll('#network-legend button').forEach(item => item.setAttribute('aria-pressed', String(item === button && activeArea !== null)));
         });
         document.querySelector('#network-legend').append(button);
@@ -272,6 +308,7 @@
       resize();
       new ResizeObserver(resize).observe(canvas);
       loadingText.hidden = true;
+      applySelection(pendingSelection);
     } catch (error) {
       loadingText.textContent = 'The network could not load. You can still search the directory.';
       document.querySelectorAll('.network-tools button').forEach(button => { button.disabled = true; });

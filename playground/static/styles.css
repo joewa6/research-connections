@@ -158,6 +158,19 @@ dialog::backdrop { background: #26364555; backdrop-filter: blur(4px); }
 .close-button { margin-left: auto; font-size: 28px; color: var(--muted); padding: 4px 7px; line-height: 1; }
 .close-button:hover { color: var(--ink); }
 #profile-content { padding: 25px 32px 35px; }
+.profile-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+#profile-network { margin-left: auto; }
+#profile-view { scroll-margin-top: 16px; }
+#profile-view #profile-content { padding: 24px 0; max-height: 75vh; overflow-y: auto; scrollbar-width: thin; }
+#profile-view .profile-heading { padding-left: 14px; }
+#profile-view .profile-heading h2 { font-size: 25px; }
+#profile-title:focus { outline: none; }
+.connection-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.connection-row:last-child { border-bottom: 0; }
+.connection-row p, .connection-row span { font-size: 11px; color: var(--muted); }
+.connection-row span { color: var(--subtle); }
+#profile-view #profile-matches { grid-template-columns: 1fr; }
+.network-section { scroll-margin-top: 16px; }
 .profile-heading { border-left: 3px solid var(--area-color, var(--accent)); padding-left: 20px; }
 .profile-heading h2 { font-size: 30px; letter-spacing: -.7px; line-height: 1.35; font-weight: 550; margin: 9px 0; overflow-wrap: anywhere; }
 .record-code { font: 10px var(--ui); color: var(--subtle); }
@@ -202,6 +215,7 @@ dialog::backdrop { background: #26364555; backdrop-filter: blur(4px); }
   .network-person-control button { margin-left: auto; }
   }
 @media(max-width:800px) {
+  #profile-view #profile-content { max-height: none; }
   .site-header { min-height: 64px; gap: 20px; }
   .header-navigation { display: none; }
   .header-links { gap: 14px; }

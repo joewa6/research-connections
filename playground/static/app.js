@@ -5,7 +5,7 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const formatNumber = value => new Intl.NumberFormat().format(value);
 const areaClass = name => `area-${['Sustainable Energy','Materials Circularity','Green Robotics','Water for Life'].indexOf(name) + 1}`;
-const state = {kind:'researchers', offset:0, request:null, results:null, profileToken:0, profileStack:[]};
+const state = {kind:'researchers', offset:0, request:null, results:null, profileToken:0, profileStack:[], selection:null, returnFocus:null};
 
 async function api(path, options = {}) {
   if (window.researchData) return window.researchData.request(path, options);
@@ -13,6 +13,44 @@ async function api(path, options = {}) {
   const body = await response.json();
   if (!response.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
   return body;
+}
+
+
+// Both views use the same graph response and selected record.
+let networkRequest;
+function loadNetwork() {
+  if (!networkRequest) networkRequest = api('/api/network').catch(error => { networkRequest = null; throw error; });
+  return networkRequest;
+}
+
+function closeProfile(restoreFocus = true) {
+  state.profileToken++;
+  state.profileStack = [];
+  state.selection = null;
+  $('#profile-view').hidden = true;
+  $('#directory-view').hidden = false;
+  document.dispatchEvent(new CustomEvent('research-selection-change', {detail:null}));
+  if (restoreFocus) {
+    const target = state.returnFocus?.isConnected ? state.returnFocus : $('#search-input');
+    target.focus({preventScroll:true});
+  }
+}
+
+async function renderConnections(id, token) {
+  try {
+    const graph = await loadNetwork();
+    if (token !== state.profileToken) return;
+    const people = new Map(graph.nodes.map(node => [node.id, node]));
+    const connections = graph.links.filter(edge => edge.source === id || edge.target === id)
+      .map(edge => ({...people.get(edge.source === id ? edge.target : edge.source), shared:edge.shared_projects}))
+      .sort((a,b) => b.shared - a.shared || a.name.localeCompare(b.name));
+    $('#connection-title').textContent = 'Current collaborators (' + connections.length + ')';
+    $('#profile-connections').innerHTML = connections.length ? connections.map(person =>
+      '<div class="connection-row"><button class="profile-link" data-person="' + person.id + '">' + esc(person.name) + '</button><p>' + esc(person.role) + ' · ' + esc(graph.areas.find(area => area.area_id === person.area_id)?.name) + '</p><span>' + person.shared + (person.shared === 1 ? ' shared project' : ' shared projects') + '</span></div>'
+    ).join('') : '<p class="match-intro">No shared-project collaborators in this dataset.</p>';
+  } catch (error) {
+    if (token === state.profileToken) $('#profile-connections').textContent = 'Connections could not load. The profile is still available.';
+  }
 }
 
 function searchParameters() {
@@ -127,22 +165,33 @@ function resetFilters() { $('#area-filter').value = ''; $('#role-filter').value 
 
 async function openProfile(kind, id, addToHistory = true) {
   const token = ++state.profileToken;
-  if (addToHistory) state.profileStack.push({kind,id});
+  const firstProfile = $('#profile-view').hidden;
+  if (firstProfile) state.returnFocus = document.activeElement;
+  const previous = state.profileStack.at(-1);
+  if (addToHistory && (previous?.kind !== kind || previous?.id !== id)) state.profileStack.push({kind,id});
+  state.selection = {kind,id};
+  document.dispatchEvent(new CustomEvent('research-selection-change', {detail:state.selection}));
+  $('#directory-view').hidden = true;
+  $('#profile-view').hidden = false;
+  $('#profile-network').hidden = kind !== 'researchers';
   $('#profile-back').hidden = state.profileStack.length < 2;
   $('#profile-content').innerHTML = '<h2 id="profile-title" class="loading-text">Loading profile…</h2>';
-  if (!$('#profile-dialog').open) $('#profile-dialog').showModal();
-  $('#profile-dialog').scrollTop = 0;
+  $('#profile-content').scrollTop = 0;
+  if (window.matchMedia('(max-width: 800px)').matches) $('#profile-view').scrollIntoView({block:'start',behavior:'instant'});
   try {
     const item = await api(`/api/${kind}/${id}`);
     if (token !== state.profileToken) return;
     const person = kind === 'researchers';
-    const header = `<div class="profile-heading ${areaClass(person ? item.primary_area : item.research_area)}"><span class="record-code">${esc(person ? item.researcher_code : item.project_code)} · Fictional record</span><h2 id="profile-title">${esc(person ? item.full_name : item.title)}</h2><p class="meta">${esc(person ? item.role : item.stage)} · ${esc(person ? item.primary_area : item.research_area)}</p><p class="profile-summary">${esc(item.summary)}</p></div>`;
+    const header = `<div class="profile-heading ${areaClass(person ? item.primary_area : item.research_area)}"><span class="record-code">${esc(person ? item.researcher_code : item.project_code)} · Fictional record</span><h2 id="profile-title" tabindex="-1">${esc(person ? item.full_name : item.title)}</h2><p class="meta">${esc(person ? item.role : item.stage)} · ${esc(person ? item.primary_area : item.research_area)}</p><p class="profile-summary">${esc(item.summary)}</p></div>`;
     const offers = person ? `<section class="profile-section"><h3>Expertise</h3><ul class="expertise-list">${item.capabilities.map(cap => `<li title="${esc(cap.offer_description)}">${esc(cap.name)}</li>`).join('')}</ul></section>` : '';
     const connected = person ? `<section class="profile-section"><h3>Projects (${item.projects.length})</h3>${item.projects.map(project => `<div class="profile-item"><button class="profile-link" data-project="${project.project_id}">${esc(project.title)}</button><p>${esc(project.contribution)}</p></div>`).join('')}</section>` : `<section class="profile-section"><h3>People (${item.researchers.length})</h3>${item.researchers.map(researcher => `<div class="profile-item"><button class="profile-link" data-person="${researcher.researcher_id}">${esc(researcher.full_name)}</button><div class="item-meta">${esc(researcher.role)}</div><p>${esc(researcher.contribution)}</p></div>`).join('')}</section>`;
     const needs = `<section class="profile-section"><h3>Support needs</h3>${item.needs.map(need => `<div class="profile-item"><div class="item-meta">${esc(need.category)} · ${esc(need.priority)} priority</div><p>${esc(need.description)}</p></div>`).join('')}</section>`;
     const outcomes = `<section class="profile-section"><h3>Desired outcomes</h3>${item.outcomes.map(outcome => `<div class="profile-item"><div class="item-meta">${esc(outcome.category || 'Project target')} · ${outcome.horizon_months} months</div><p>${esc(outcome.description)}</p></div>`).join('')}</section>`;
     const matching = person ? '<section class="profile-section"><h3>People who may be able to help</h3><p class="match-intro">Matches expertise needs with skills offered by people outside this person’s current project teams. Availability is not assessed.</p><button id="find-matches" class="outline-button">Find people with matching expertise</button><div id="profile-matches" aria-live="polite"></div></section>' : '';
-    $('#profile-content').innerHTML = header + offers + connected + needs + outcomes + matching;
+    const collaborators = person ? '<section class="profile-section"><h3 id="connection-title">Current collaborators</h3><p class="match-intro">Connected through shared projects. Select a colleague to follow their work in both views.</p><div id="profile-connections">Loading connections…</div></section>' : '';
+    $('#profile-content').innerHTML = header + offers + collaborators + connected + needs + outcomes + matching;
+    $('#profile-title').focus({preventScroll:true});
+    if (person) renderConnections(Number(id), token);
     if (person) $('#find-matches').addEventListener('click', async event => {
       const button = event.target;
       button.disabled = true; button.textContent = 'Finding matches…';
@@ -173,11 +222,18 @@ function bindEvents() {
   $('#clear-search').addEventListener('click', () => { resetFilters(); $('#search-input').value = ''; state.offset = 0; search(); });
   $('#previous-page').addEventListener('click', () => { state.offset = Math.max(0,state.offset - state.results.page_size); search(); });
   $('#next-page').addEventListener('click', () => { state.offset += state.results.page_size; search(); });
-  window.addEventListener('popstate', () => { readLocation(); search(false); });
+  window.addEventListener('popstate', () => { closeProfile(false); readLocation(); search(false); });
   $('#about-button').addEventListener('click', () => $('#about-dialog').showModal());
   $('#close-about').addEventListener('click', () => $('#about-dialog').close());
-  $('#close-profile').addEventListener('click', () => $('#profile-dialog').close());
-  $('#profile-dialog').addEventListener('close', () => { state.profileToken++; state.profileStack = []; });
+  $('#close-profile').addEventListener('click', () => closeProfile());
+  document.addEventListener('research-selection-clear', () => closeProfile(false));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#about-dialog').open && !$('#profile-view').hidden) closeProfile(); });
+  $('#profile-network').addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('research-selection-change', {detail:state.selection}));
+    $('.network-section').scrollIntoView({block:'start',behavior:'instant'});
+    $('#network-person').focus({preventScroll:true});
+  });
+  document.querySelectorAll('a[href="#search-input"]').forEach(link => link.addEventListener('click', () => closeProfile(false)));
   $('#profile-back').addEventListener('click', () => { state.profileStack.pop(); const previous = state.profileStack[state.profileStack.length - 1]; if (previous) openProfile(previous.kind, previous.id, false); });
 }
 

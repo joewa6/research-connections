@@ -7,10 +7,10 @@
   <meta name="description" content="Search a fictional research community by topic, expertise, support needs and desired outcomes.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="./styles.css?v=light-3">
+  <link rel="stylesheet" href="./styles.css?v=linked-4">
   <!-- hosted-api -->
-  <script src="./app.js?v=light-3" defer></script>
-  <script src="./network.js?v=light-3" defer></script>
+  <script src="./app.js?v=linked-4" defer></script>
+  <script src="./network.js?v=linked-4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to search</a>
@@ -29,7 +29,8 @@
       <div class="network-bottom"><p id="network-selection" aria-live="polite">Select a researcher to trace their connections.</p><div class="network-person-control"><label class="sr-only" for="network-person">Select a person in the network</label><select id="network-person"><option value="">Find a person in the network…</option></select><button id="network-open-person" class="outline-button" disabled>Open profile ↗</button></div></div>
       <p class="network-note">Dots represent people. Size reflects collaborator count. Positions group research areas, not similarity. Lines show existing shared projects.</p>
     </section>
-    <section class="directory-section" aria-labelledby="directory-title">
+    <section class="directory-section" aria-label="Directory and selected profile">
+    <div id="directory-view">
     <div class="intro"><div><h2 id="directory-title">People and projects</h2></div></div>
     <form id="search-form" role="search">
       <label class="sr-only" for="search-input">Search people and projects</label>
@@ -49,11 +50,12 @@
       <div id="empty-results" class="empty-results" hidden><h2>No matches</h2><p>Try a different word, use OR to broaden the search, or clear a filter.</p><button id="clear-search" class="outline-button">Show all records</button></div>
     </section>
     <nav class="pagination" aria-label="Results pages" hidden><button id="previous-page" class="outline-button">Previous</button><span id="page-info"></span><button id="next-page" class="outline-button">Next</button></nav>
+    </div>
+    <section id="profile-view" aria-labelledby="profile-title" hidden><div class="profile-toolbar"><button id="close-profile" class="outline-button">← Results</button><button id="profile-back" class="quiet-button" hidden>Previous profile</button><button id="profile-network" class="quiet-button">View in network</button></div><div id="profile-content" aria-live="polite"></div></section>
     </section>
     </div>
     <footer><span>Research Connections <span class="footer-divider">/</span> Independent prototype. All records are fictional.</span><a id="source-link" href="https://github.com/joewa6/research-connections" target="_blank" rel="noreferrer">Source on GitHub ↗</a></footer>
   </main>
-  <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="dialog-toolbar"><button id="profile-back" class="quiet-button" hidden>← Back</button><button id="close-profile" class="close-button" aria-label="Close profile">×</button></div><div id="profile-content"></div></dialog>
   <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-toolbar"><button id="close-about" class="close-button" aria-label="Close about the data">×</button></div><div class="about-content"><h2 id="about-title">About this dataset</h2><p>This is a working prototype with 1,000 fictional researchers, 1,500 projects and 3,000 researcher–project links. Each person has 1–5 projects.</p><p>Profiles include their research, expertise, support needs and desired outcomes. Shared projects connect people across four sustainability research areas.</p><p>The themes are inspired by <a href="https://sustech.iit.it/research" target="_blank" rel="noreferrer">IIT's SUSTech programme</a>. This independent prototype is not affiliated with IIT and does not describe its researchers or projects.</p><p>Search uses literal text. Collaborator suggestions match expertise tags; they do not assess availability or scientific suitability.</p><p class="muted">Built with SQLite and Python. The dataset stays read-only.</p></div></dialog>
 </body>
 </html>

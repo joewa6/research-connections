@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build_web.mjs",
-    "test": "node --test playground/test_browser_database.cjs"
+    "test": "node --test playground/test_browser_database.cjs playground/test_selection.cjs"
   },
   "devDependencies": {
+    "jsdom": "^29.1.1",
     "sql.js": "1.17.0"
   }
 }

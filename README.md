@@ -8,7 +8,9 @@ The interface uses a search bar. No SQL knowledge is needed.
 
 The workspace puts an interactive network beside the searchable directory, with a stacked layout on smaller screens. The network shows all 1,000 people and 2,237 shared-project connections. Click a person to open their profile, drag to explore, or use the zoom controls. The area legend highlights each research group; the person selector offers a keyboard alternative.
 
-Use **Cross-area links only** to show existing shared-project connections between people with different primary research areas. This does not infer new collaborations. Reset restores all links and clears the network selection.
+Selecting a person in either the directory or network opens their profile beside the graph and focuses their current collaborators. The network selector opens the same profile. Follow a collaborator to update both views, use **Previous profile** to retrace your steps, or **Results** to return to the same search, filters and page. Current collaborators are linked by existing shared projects; expertise suggestions remain a separate section.
+
+Use **Cross-area links only** to show existing shared-project connections between people with different primary research areas. This does not infer new collaborations. Selecting another person restores all their links. Reset restores the view around the selected person; returning to results clears that selection.
 
 Colours show primary research areas, and larger dots indicate more collaborators. The network always shows the full dataset, independent of search filters. Positions group people by area; distances are not a measure of similarity.
 
@@ -86,7 +88,7 @@ node --check playground/static/network.js
 conda run -n research-connections python scripts/validate_dataset.py data/sustech_synthetic.sqlite
 ```
 
-The Python application tests check search logic, phrases, linked projects, excerpts, filters, pagination, collaborator relationships, exact network connections and database write protection. The 54 browser-database tests include 51 complete-response comparisons against the Python API, plus input errors, write protection and deployment asset paths. Node runs the website build and browser-database tests.
+The Python application tests check search logic, phrases, linked projects, excerpts, filters, pagination, collaborator relationships, exact network connections and database write protection. The 54 browser-database tests include 51 complete-response comparisons against the Python API, plus input errors, write protection and deployment asset paths. Six DOM interaction tests run the application scripts with the real SQLite service to check shared selection, canvas clicks, profile navigation, preserved search results and delayed responses. Canvas rendering and layout are stubbed in those tests, so they do not replace visual browser checks. Node runs the website build and both JavaScript test suites.
 
 After intentionally changing API results or regenerating the dataset, refresh the reference responses with `conda run -n research-connections python scripts/create_browser_fixtures.py`, then rerun both test suites.
 
